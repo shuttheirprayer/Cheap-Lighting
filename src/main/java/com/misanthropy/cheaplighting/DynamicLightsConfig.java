@@ -4,6 +4,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.ForgeConfigSpec.BooleanValue;
 import net.minecraftforge.common.ForgeConfigSpec.Builder;
 import net.minecraftforge.common.ForgeConfigSpec.EnumValue;
+import net.minecraftforge.common.ForgeConfigSpec.IntValue;
 
 import java.util.HashMap;
 
@@ -11,6 +12,7 @@ public class DynamicLightsConfig {
 	public static final  ForgeConfigSpec  SPECS;
 
 	public static final EnumValue<DynamicLightsMode> DYNAMIC_LIGHTS_MODE;
+	public static final IntValue UPDATE_INTERVAL;
 
 	public static final BooleanValue ENTITIES_LIGHT_SOURCE;
 	public static final BooleanValue SELF_LIGHT_SOURCE;
@@ -29,6 +31,10 @@ public class DynamicLightsConfig {
 		DYNAMIC_LIGHTS_MODE = BUILDER
 				.comment("Lighting mode")
 				.defineEnum("mode", DynamicLightsMode.REALTIME);
+
+		UPDATE_INTERVAL = BUILDER
+				.comment("Minimum time in milliseconds between dynamic light updates. 0 updates every frame.")
+				.defineInRange("update_interval", 50, 0, 500);
 
 		ENTITIES_LIGHT_SOURCE = BUILDER
 				.comment("Enable entities light source.")
@@ -62,6 +68,10 @@ public class DynamicLightsConfig {
 
 	public DynamicLightsMode getDynamicLightsMode() {
 		return DYNAMIC_LIGHTS_MODE.get();
+	}
+
+	public int getUpdateInterval() {
+		return UPDATE_INTERVAL.get();
 	}
 
 	public BooleanValue getEntitiesLightSource() {

@@ -9,6 +9,7 @@ import me.jellysquid.mods.sodium.client.gui.options.OptionGroup;
 import me.jellysquid.mods.sodium.client.gui.options.OptionImpl;
 import me.jellysquid.mods.sodium.client.gui.options.OptionPage;
 import me.jellysquid.mods.sodium.client.gui.options.control.CyclingControl;
+import me.jellysquid.mods.sodium.client.gui.options.control.SliderControl;
 import me.jellysquid.mods.sodium.client.gui.options.control.TickBoxControl;
 import me.jellysquid.mods.sodium.client.gui.options.storage.SodiumOptionsStorage;
 import net.minecraft.network.chat.Component;
@@ -28,6 +29,7 @@ public class DynamicLightingPage extends OptionPage {
         return ImmutableList.of(
                 OptionGroup.createBuilder()
                         .add(cycling("mode", DynamicLightsMode.class, DynamicLightsConfig.DYNAMIC_LIGHTS_MODE, DynamicLightsMode::getTranslatedText))
+                        .add(slider("update_interval", DynamicLightsConfig.UPDATE_INTERVAL, 0, 500, 10))
                         .build(),
                 OptionGroup.createBuilder()
                         .add(tickBox("self", DynamicLightsConfig.SELF_LIGHT_SOURCE))
@@ -47,6 +49,20 @@ public class DynamicLightingPage extends OptionPage {
                 .setName(Component.translatable("sodium.dynamiclights.options." + key))
                 .setTooltip(Component.translatable("sodium.dynamiclights.options." + key + ".desc"))
                 .setControl(TickBoxControl::new)
+                .setBinding((options, v) -> {
+                            value.set(v);
+                            DynamicLightsConfig.SPECS.save();
+                        },
+                        options -> value.get())
+                .build();
+    }
+
+    private static Option<?> slider(String key, ForgeConfigSpec.IntValue value, int min, int max, int step) {
+        return OptionImpl.createBuilder(int.class, mixinsOptionsStorage)
+                .setName(Component.translatable("sodium.dynamiclights.options." + key))
+                .setTooltip(Component.translatable("sodium.dynamiclights.options." + key + ".desc"))
+                .setControl(option -> new SliderControl(option, min, max, step,
+                        v -> Component.translatable("sodium.dynamiclights.options." + key + ".value", v)))
                 .setBinding((options, v) -> {
                             value.set(v);
                             DynamicLightsConfig.SPECS.save();

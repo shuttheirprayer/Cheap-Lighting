@@ -98,7 +98,7 @@ public class CheapLighting  {
 			return;
 
 		long now = System.currentTimeMillis();
-		if (now >= this.lastUpdate + 50) {
+		if (now >= this.lastUpdate + this.config.getUpdateInterval()) {
 			this.lastUpdate = now;
 			this.lastUpdateCount = 0;
 
